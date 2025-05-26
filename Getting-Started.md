@@ -29,7 +29,7 @@ Due to the repository having a submodule repository, cloning the repository will
 
 Here is a diagram for the flow of code 
 
-![image](FlowOfCode.png)
+![FlowOfCode](https://github.com/user-attachments/assets/65c00b03-a129-4555-a3e5-99247aeb1afe)
 
 The code that is inputted into the compiler is located in the .rb file. The .rb files can be found in the RESOLVE-Workspace/Main/Concepts folder. There are quite a few examples there. The code goes through the analysis pipeline, which takes the code and puts each element of the code into a hierarchical structure. This is what the ANTLR plugin is for. It takes the lexer which is a list of defined keywords that exist in .rb files and the parser, which is what dictates the structure of the code inputted into the compiler. If the code inputted doesn't follow that structure, the program will exit with an error regarding the input syntax. 
 
@@ -43,7 +43,9 @@ These instructions are primarily for Intellij but some parts may for other IDEs.
 
 Go the src/java and go to Main. On the top right of your screen, you should see the "Run" button and on the left of it should be an option to edit Run Configurations. Click on that and a pop-up window. Click on the plus button to add a new configuration. This configuration will be for an application so click on the Application option and after that click on Main. This will populate most of the necessary fields. In order to pass an .rb file into the compiler, you need to add the argument "-VCs" into the argument lines and then after a space provide the .rb file. **Do not provide the full path to the file, just the name. You will provide the directory for the file in the working directory text box.** After doing that, your configuration window should look like the image below: 
 
-![image](config_window.PNG)
+<img width="604" alt="config_window" src="https://github.com/user-attachments/assets/95e4a013-4b51-42b1-8213-d2c16ee20c6f" />
+
+
 
 The working directory for this example is ../RESOLVE/RESOLVE-Workspace/Main/Concepts/Stack_Template.
 
@@ -53,7 +55,7 @@ Click Run and after at most a minute, the program will finish and you can locate
 
 If you want to see the output of the .rb code and see how the compiler stores each element, you can see it by passing "-exportAST" into the list of arguments. The config for this should look similar to the image below:
 
-![image](graph_config.PNG)
+<img width="601" alt="graph_config" src="https://github.com/user-attachments/assets/2ae389df-7657-4924-8ad4-2f59c8de4c7b" />
 
 
 This will generate a file (.gv) with GraphViz code in the directory where the .rb file is located. Use an online renderer such as this one linked [here](https://dreampuf.github.io/GraphvizOnline/) to render it.
@@ -62,7 +64,7 @@ This will generate a file (.gv) with GraphViz code in the directory where the .r
 
 Since there are two different version of the prover, there are two different flags to run the two provers. To run the simple prover, you will add the "-sprove" flag to argument list and for the new prover, add "-ccprove". You can't run both simultaneously. It should something like the image below:
 
-![image](prover_config.PNG)
+<img width="605" alt="prover_config" src="https://github.com/user-attachments/assets/21dafc7d-8c9e-4b96-baa9-98b73873a7a2" />
 
 ## Running tests for the project
 
