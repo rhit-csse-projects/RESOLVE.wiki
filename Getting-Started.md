@@ -22,7 +22,7 @@ Due to the repository having a submodule repository, cloning the repository will
 
 1. git clone \<git link>
 2. Change your working directory into the project folder and run the command: git submodule init
-3. Then run git submodule update --recursive
+3. Then run the command: git submodule update --recursive
 4. Confirm that the "RESOLVE-Workspace" folder is not empty
 
 ## Main Flow of the Program
