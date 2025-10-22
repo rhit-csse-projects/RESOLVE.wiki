@@ -8,5 +8,6 @@ See [Using the Registry Command Interpreter](https://github.com/rhit-csse-projec
 
 ## Project Structure
 The following UML diagram models the nProver, init, and vcgeneration packages. It also includes portions of other packages needed to adequately describe them.
-![UML Diagram](https://github.com/user-attachments/assets/4f057bc5-d061-4ee9-8375-e36201774f1b)
 
+
+![uml](https://github.com/user-attachments/assets/fe542b6b-9c66-494c-9697-fd23fa1a9457)
