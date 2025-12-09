@@ -69,10 +69,32 @@ Then, after `M 4 6`
 f(x, g(y)) = h(z)
 ```
 
-
-
-
-
-
+Copy and Paste Script:
+```
+R x
+R y
+A 2
+R g
+A 3
+A 1
+R f
+R z
+A 5
+R h
+A 6
+A 4
+R =
+D
+```
+Click enter one more time, and the `D` command should show this:
+```
+CC1 -> x
+CC2 -> y
+CC3 -> g CC2
+CC4 -> f CC1, CC3
+CC5 -> z
+CC6 -> h CC5
+CC7 -> = CC4, CC6
+```
 
 
