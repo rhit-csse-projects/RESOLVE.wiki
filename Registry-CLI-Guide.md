@@ -1,6 +1,6 @@
 Note: This is using 18-create-command-interpreter branch
 
-Commands: 
+### Commands: 
 ```
 R <symbol>: Build, or add node to CC
 A <id>: CC with <id> will be queued for next R 
@@ -69,7 +69,7 @@ Then, after `M 4 6`
 f(x, g(y)) = h(z)
 ```
 
-Copy and Paste Script:
+### Copy and Paste Script:
 ```
 R x
 R y
