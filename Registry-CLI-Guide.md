@@ -4,7 +4,7 @@ Note: This is using 18-create-command-interpreter branch
 ```
 R <symbol>: Build, or add node to CC
 A <id>: CC with <id> will be queued for next R 
-M <id> <id>: Merge the CCs both CCs will be 
+M <id> <id>: Makes CCs of both ids congruent 
 D: Displays state of the world
 ?: Help command, shows all commands
 ? <symbol>: Shows if a symbol exists in any node 
