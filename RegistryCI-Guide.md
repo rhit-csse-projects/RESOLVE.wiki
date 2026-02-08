@@ -26,3 +26,71 @@ G                - Display all roots
 ?                - Show this help
 Q                - Quit
 ```
+
+Here is VC_04 of Obvious Flipping: 
+
+`(S'' = (<Next_Entry''> o S')), (1 <= |S''|), (S = (Reverse(Temp'') o S'')) |- (S = (Reverse((<Next_Entry''> o Temp'')) o S'))`
+
+```
+NU
+RV S''
+RV Next_Entry''
+RV S'
+RV 1
+RV Temp''
+RV S
+
+A 2
+A 3
+NU
+RF o
+
+A 1
+A 7
+U
+RE
+
+A 1
+NU
+RF ||
+
+A 4
+A 8
+U
+RF <=
+
+A 5
+NU
+RF Reverse
+
+A 10
+A 1
+NU
+RF o
+
+A 6
+A 11
+U
+RE
+
+A 2
+A 5
+NU
+RFS o
+
+A 12
+NU
+RFS Reverse
+
+A 13
+A 3
+NU
+RFS o
+
+A 6
+A 14
+U
+RES
+
+P
+``
