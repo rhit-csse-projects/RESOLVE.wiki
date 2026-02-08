@@ -95,6 +95,25 @@ RES
 P
 ```
 
+```
+=== Congruence Classes ===
+CC1 -> S''  | o CC3, CC2
+CC2 -> Next_Entry'' 
+CC3 -> S' 
+CC4 -> 1 
+CC5 -> Temp'' 
+CC6 -> S  | o CC1, CC10
+CC7 -> S''  | o CC3, CC2
+CC8 -> || CC1
+CC9 -> <= CC8, CC4
+CC10 -> Reverse CC5
+CC11 -> S  | o CC1, CC10
+CC12 -> o CC5, CC2
+CC13 -> Reverse CC12
+CC14 -> o CC3, CC13
+CC15 -> = CC14, CC6
+```
+
 Then, we run `M 11 14`
 
 We prove the VC
