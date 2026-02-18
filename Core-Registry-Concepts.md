@@ -19,6 +19,7 @@ The central component of the Prover that stores sequent VCs and performs the man
   ```java
   new CongruenceClassRegistry(1000, 1000, 1000, 1000)
   ```  
+- Constructor arguments are the sizes of the various internal arrays
 - Interactive CLI for manual testing: `RegistryCI.java`
 
 ---
