@@ -1,5 +1,7 @@
 This is a list of RegistryCI Commands to register known VCs
 
+**Note**: Be sure to click enter once after pasting in a RegistryCI script for the CI to process all of your commands.
+
 |- (S = (Reverse(Empty_String) o S))
 ```
 RVS S
