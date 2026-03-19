@@ -95,12 +95,36 @@ A 12
 RES
 ```
 
-<div dir="ltr" style="margin-left:0pt;" align="left" id="docs-internal-guid-df22d4f8-7fff-03a4-7ed7-2427d2cb29be">
-RV aRV bA 2A 1RF +D
---
-RV 9A 1A 4RF *D
-A 5A 3URF <=NUD
-RV 8A 7A 3RED
-A 5A 7URLES
+<img width="613" height="374" alt="Screenshot 2026-03-19 at 5 32 14 PM" src="https://github.com/user-attachments/assets/f77f8a57-18ea-492d-946a-f2e2f406b98f" />
 
-</div>
+```
+RV a
+RV b
+A 2
+A 1
+RF +
+D
+RV 9
+A 1
+A 4
+RF *
+D
+A 5
+A 3
+U
+RF <=
+NU
+D
+RV 8
+A 7
+A 3
+RE
+D
+A 5
+A 7
+U
+RLES
+NU
+D
+P
+```
