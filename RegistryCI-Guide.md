@@ -1,3 +1,9 @@
+### How to Run: 
+
+The recommended way to run is by running from Main.java using the -registryCI command instead of the -sprove flag. This will run using the registryCI Pipeline, and pull theorems derived from the .rb file and the workspace directory to be used when you run elaborations on your VC. You will not generate VCs from this .rb file, but you can build your own custom VCs by using the commands to register your custom VC.
+
+You can also run from the main method in RegistryCI.java but you will not have access to theorems and running elaborations.
+
 ### Commands: 
 ```
 == Antecedent Commands ==
