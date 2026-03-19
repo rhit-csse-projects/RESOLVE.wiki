@@ -7,6 +7,7 @@ You can find the installation guide here: [Getting Started](https://github.com/r
 The basic resolve command takes a file path relative to your current working directory. There are various flags availible to control the behavior of the compiler.
 |Flag   |Name   |Description|
 |-------|-------|-------|
+|`-registryCI`|RegistryCI|Replaces the -sprove flag to use the RegistryCI pipeline. This builds a theoremStore with the theorems derived from the .rb file, but allows you to build your own VCs via registering in the Congruence Class Registry with RegistryCI Commands, and running elaborations|
 |`-help`|Help|Print flags. **BUG:** Only seems to work when paired with -debug|
 |`-xhelp`|Extended Help|Print all flags, including those only useful to the developers **BUG:** Only seems to work when paired with -debug|
 |`-VCs`|Generate VCs|RESOLVE will generate a `.asrt` file containing the VCs to be proved|
