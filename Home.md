@@ -32,7 +32,7 @@ The basic resolve command takes a file path relative to your current working dir
 |`-noFileOutput`|No File Output|Tells the compiler not to output anything to file.|
 
 ## Command Interpreter
-See [Using the Registry Command Interpreter](https://github.com/rhit-csse-projects/RESOLVE/wiki/Registry-CI-Guide)
+See [Using the Registry Command Interpreter](https://github.com/rhit-csse-projects/RESOLVE/wiki/RegistryCI-Guide)
 
 ## Project Structure
 The following UML diagram models the nProver, init, and vcgeneration packages. It also includes portions of other packages needed to adequately describe them.
