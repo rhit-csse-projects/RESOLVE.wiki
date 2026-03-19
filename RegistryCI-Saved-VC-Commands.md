@@ -124,7 +124,4 @@ A 5
 A 7
 U
 RLES
-NU
-D
-P
 ```
