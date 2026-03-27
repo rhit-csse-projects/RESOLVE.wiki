@@ -128,13 +128,14 @@ U
 RLES
 ```
 
-(1 <= |S''|), (1 <= Max_Depth),(|S'| <= Max_Depth) |- ((1 + |Temp''|) <= Max_Depth)
+(1 <= |S''|), (S = (Reverse(Temp'') o S'')), (1 <= Max_Depth), (|S| <= Max_Depth) |- ((1 + |Temp''|) <= Max_Depth)
 
 ```
+
 RV 1
 RV Max_Depth
 RV Spp
-RV Sp
+RV S
 RV Temp
 
 NU
@@ -142,18 +143,18 @@ A 3
 RF |_|
 
 U
+A 1
 A 6
-A 1
 RF <=
 
 U
-A 2
 A 1
+A 2
 RF <=
 
 U
-A 2
 A 4
+A 2
 RF <=
 
 NU
@@ -161,12 +162,26 @@ A 5
 RF |_|
 
 NU
-A 5
 A 1
+A 10
 RF +
 
 U
-A 2
 A 11
+A 2
 RFS <=
+
+NU
+A 5
+RF Reverse
+
+NU
+A 13
+A 3
+RF o
+
+U
+A 4
+A 14
+RE
 ```
