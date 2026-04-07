@@ -17,3 +17,6 @@
     - 2440
     - 2542
 - Why it exists: It's possible for the registry to become recursive. If you don't stop yourself from following the same path multiple times, you'll get an infinite loop
+- These shouldn't exist because the Registry was never intended to allow infinite looping.
+
+
