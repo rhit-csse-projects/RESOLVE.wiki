@@ -24,21 +24,7 @@ public static void visit(TreeWalkerVisitor visitor, ResolveConceptualElement e) 
 }
 ```
 
-The pattern is: pre current -> recurse into children -> post current. This means for any node, the post method will not run until all of its children have been visited (both their pre and post). This guarantees that by the time we run post on a parent, all of its children have already been post-ed and their accessors are in myArgumentsCache.
-
-For example, look at g(f(x)). The call stack will look like this:
-
-* visit(g(f(x))) -> pre g -> labels "g" in myExpLabels
-* Recurse into child f(x) -> visit(f(x)) -> pre f -> labels "f" in myExpLabels
-* Recurse into child x -> visit(x) -> pre x -> labels "x" in myExpLabels
-* x has no children, so we skip the recursion and go straight to post x
-* postVarExp(x) runs -> x is a leaf, so we look it up in myExpLabels and register it. We cache the accessor: myArgumentsCache.put(x, accessor)
-* visit(x) returns. We're back in visit(f(x)). All children visited, so now post f(x) runs
-* postFunctionExp(f(x)) runs -> calls resolveArg(x). Since x was cached in step 5, we get a cache hit. We call appendToClusterArgList with x's accessor, then registerCluster(f). We cache the result: myArgumentsCache.put(f(x), accessor)
-* visit(f(x)) returns. We're back in visit(g(f(x))). All children visited, so now post g(f(x)) runs
-* postFunctionExp(g(f(x))) calls resolveArg(f(x)). Since f(x) was cached in step 7, we get a cache hit. We call appendToClusterArgList with f(x)'s accessor, then registerCluster(g). Since getAncestorSize() == 1, this is the root, so we mark it as ultimate with the appropriate BitSet instead of caching it
-
-This is also why myArgumentsCache entries are consumed once — each node in the tree has one parent, so each cached accessor gets looked up by resolveArg once during that parent's post phase. The tree structure guarantees no accessor is orphaned or double-consumed.
+The pattern is: pre current -> recurse into children -> post current. This means for any node, the post method will not run until all of its children have been visited (both their pre and post). This guarantees that by the time we run post on a parent, all of its children have already been post-ed and their accessors are in myArgumentsCache. The tree structure guarantees no accessor is orphaned or double-consumed.
 
 This algorithm is not only used for registering VCs, but also for building VCs and building Theorem Exps. We'll focus on registering VCs for the purpose of reducing scope to what we worked on in 2025-26.
 
