@@ -1,7 +1,7 @@
 # Understanding TreeWalker.java
 
 ## How TreeWalker Walks and Registers
-TreeWalker.visit() uses a recursive top-down approach. The visit code is:
+TreeWalker.visit() uses a recursive top-down approach. The psuedo code is:
 
 ```
 public static void visit(TreeWalkerVisitor visitor, ResolveConceptualElement e) {
@@ -41,6 +41,12 @@ For example, look at g(f(x)). The call stack will look like this:
 This is also why myArgumentsCache entries are consumed once — each node in the tree has one parent, so each cached accessor gets looked up by resolveArg once during that parent's post phase. The tree structure guarantees no accessor is orphaned or double-consumed.
 
 This algorithm is not only used for registering VCs, but also for building VCs and building Theorem Exps. We'll focus on registering VCs for the purpose of reducing scope to what we worked on in 2025-26.
+
+Here's 
+
+![treewalker_diagram](https://github.com/user-attachments/assets/b56d7065-efdd-471d-9824-027ff3c892b0)
+a handy diagram I made that hopefully explains how this works
+
 
 ## TreeWalker.java
 
