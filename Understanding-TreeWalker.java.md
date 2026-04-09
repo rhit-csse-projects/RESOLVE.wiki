@@ -42,10 +42,9 @@ This is also why myArgumentsCache entries are consumed once — each node in the
 
 This algorithm is not only used for registering VCs, but also for building VCs and building Theorem Exps. We'll focus on registering VCs for the purpose of reducing scope to what we worked on in 2025-26.
 
-Here's a handy diagram I made that hopefully explains how this works
+Here's a handy diagram I made that hopefully explains how this works:
 
-![treewalker_diagram](https://github.com/user-attachments/assets/b56d7065-efdd-471d-9824-027ff3c892b0)
-
+<img width="680" height="580" alt="treewalker_diagram" src="https://github.com/user-attachments/assets/f4eef2e8-eb94-4772-b3c3-d01127a397d2" />
 
 
 ## TreeWalker.java
