@@ -1,5 +1,5 @@
 
-# Core Registry Concepts
+# Glossary
 Updated: 2/17/2026. Terminology will be the same (most likely) but code implementation may change in the future
 ## Congruence Class Registry
 
