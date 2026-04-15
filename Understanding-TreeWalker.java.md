@@ -71,9 +71,9 @@ We created a resolveArg() function that grabs the class designator for the next 
 
 RegisterAntecedent.java and RegisterSuccedent.java share a similar structure but have meaningful differences beyond just BitSet values.
 
-BitSet conventions: Antecedent classes set bit 0, succedent classes set bit 1, and ultimate (root-level) classes set bit 2.
+BitSet conventions: Antecedent classes set bit to 0, succedent classes set bit to 1, and ultimate (root-level) classes set bit to 2.
 
-Key difference in postInfixExp: In the antecedent, an = operator triggers makeCongruent() (merging the two argument classes directly). In the succedent, = is registered as a cluster via registerCluster(), and the prover checks checkIfProved() afterward. The succedent also handles <= specially by adding it to the succedent reflexive operator set via addOperatorToSuccedentReflexiveOperatorSet().
+In postInfixExp has two different implementations, so in the antecedent, makeCongruent() will be called, but in the succedent, = is registered as a cluster via registerCluster(), and the prover checks checkIfProved() afterward. The succedent also handles <= specially by adding it to the succedent reflexive operator set via addOperatorToSuccedentReflexiveOperatorSet(). This is done because when we're registering succedent things, we are adding things to be proving, not adding to our list of knowns. If we know for sure that we're adding a "=" to the succedent, it wouldn't make any sense to be making it congruent to something potentially in the antecedent. 
 
 Both classes have a private registerFunction method with the same logic — check if already registered (no duplicates), register if new, mark as ultimate if at root level, otherwise cache the accessor for use as an argument in higher-level operators — but they differ in which BitSet bits they set (bit 0 vs bit 1).
 
