@@ -24,7 +24,7 @@ public static void visit(TreeWalkerVisitor visitor, ResolveConceptualElement e) 
 }
 ```
 
-The pattern is: pre current -> recurse into children -> post current. This means for any node, the post method will not run until all of its children have been visited (both their pre and post). This guarantees that by the time we run post on a parent, all of its children have already been post-ed and their accessors are in myArgumentsCache. The tree structure guarantees no accessor is orphaned or double-consumed.
+This code establishes the tree's post-order traversal. The pattern is: pre current -> recurse into children -> post current. This means for any node, the post method will not run until all of its children have been visited (both their pre and post). This guarantees that by the time we run post on a parent, all of its children have already been post-ed and their accessors are in myArgumentsCache.
 
 This algorithm is not only used for registering VCs, but also for building VCs and building Theorem Exps. We'll focus on registering VCs for the purpose of reducing scope to what we worked on in 2025-26.
 
