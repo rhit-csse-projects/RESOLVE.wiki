@@ -11,6 +11,10 @@ After you run the command, you should see a brand new jar inside your /target fo
 
 <img width="396" height="556" alt="Screenshot 2026-04-29 at 11 45 44 AM" src="https://github.com/user-attachments/assets/ce310ee2-bf81-4711-a0b3-05fe51659f16" />
 
+For fun, you can even create a shell script configuration if you are so inclined: 
+<img width="821" height="530" alt="Screenshot 2026-04-29 at 11 53 38 AM" src="https://github.com/user-attachments/assets/94aaa53f-10a4-41ef-b9a2-5b973af28253" />
+
+
 * **Step 2: Run the jar.**
 
 If you are using intelliJ, I reccomend setting up a brand new configuration file, as seen below.
