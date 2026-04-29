@@ -8,4 +8,27 @@ Figure 4.5 from Nicky's PhD dissertation shows the "+" operator being registered
 
 <img width="613" height="363" alt="Screenshot 2026-04-29 at 12 36 08 PM" src="https://github.com/user-attachments/assets/4113e0d6-f28b-4ee5-b48e-655f1e38507e" />
 
-(to be continued) 
+
+The three linked structures are:
+
+Vertical (nextClusterArg / prevClusterArg): These are the parent and child links respectively. So, for a single array, the first argument would be level 1, the second level would be level 2, etc. 
+
+Horizontal (alternativeArg): These are siblings. When multiple different arguments appear at the same level under the same parent, they're chained via alternativeArgs, sorted descending by ccNumber.
+
+Cross-Branch Horizontal (nexIndexWithSameCCInSameLevel): This links all occurrences of the same congruence class at the same depth level, across different branches. These links are used by makeCongruent for efficient updates during class merging.
+
+`createClusterArgumentArray` may be one of the most important functions in Congruence Class Registry. This ensures that all newly registered clusters have proper properties as they relate to all other clusters and congruence classes. This function could use some refactoring with all of its duplicate code and its function length.
+
+According to the function, there are four main paths to take
+
+* Path 1: Variables and Constants -- 
+* Path 2: clusterArgumentArray[index].getNextClusterArg() == 0 (No child)
+                        && clusterArgumentArray[index].getCcNumber() != lastCCDesignator (No cc match)
+* Path 3: clusterArgumentArray[index].getNextClusterArg() == 0 (No child)
+                        && clusterArgumentArray[index].getCcNumber() == lastCCDesignator (cc match)
+* Path 4: clusterArgumentArray[index].getNextClusterArg() != 0 (has child)
+                        && clusterArgumentArray[index].getCcNumber() == lastCCDesignator (cc match)
+* Path 5: clusterArgumentArray[index].getNextClusterArg() != 0 (has child) 
+                        && clusterArgumentArray[index].getCcNumber() != lastCCDesignator (no cc match)
+
+(to be continued)
