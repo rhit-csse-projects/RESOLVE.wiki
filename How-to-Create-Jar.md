@@ -29,4 +29,6 @@ The key notes here are:
 
 Once you create this configuration, you can run the jar on any working realization file.
 
+** Note **
 
+If you want to change the version number, simply update the version tag in the pom. 
