@@ -1,5 +1,5 @@
 # What is it?
-The elaboration rule generator is found in `src/java/edu/clemson/rsrg/nProver/utilities/theorems/ElaborationRules.java`. It takes in a list of theorems & turns them into a list of elaboration rule (found in `src/java/edu/clemson/rsrg/nProver/utilities/theorems/ElaborationRule.java`). 
+The elaboration rule generator is found in `src/java/edu/clemson/rsrg/nProver/utilities/theorems/ElaborationRules.java`. It takes in a list of theorems & turns them into a list of elaboration rules (found in `src/java/edu/clemson/rsrg/nProver/utilities/theorems/ElaborationRule.java`). 
 
 # Why have elaboration rules?
 - We need to be able to do some boolean algebra on the contents of our theorems to account for all the different ways we can match them to the registry
