@@ -13,7 +13,6 @@ The basic resolve command takes a file path relative to your current working dir
 |`-VCs`|Generate VCs|RESOLVE will generate a `.asrt` file containing the VCs to be proved|
 |`-PVCs`|Preformance VCs|Tells the compiler to generate performance VCs.|
 |`-sprove`|New Prover|RESOLVE will attempt to prove the code using the new prover|
-|`-ccprove`|Congruence Class Prover|RESOLVE will attempt to prove using the congruence class prover|
 |`-timeout`|Timeout|Specifies number of milliseconds before skipping proving a VC.|
 |`-num_tries`|Num Tries|Specifies number of failed VCs before halting the prover.|
 |`-javaTranslate`|Java Translate|The main translator flag. Tells the compiler convert RESOLVE source code to Java source code.|
