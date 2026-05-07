@@ -19,16 +19,37 @@ A rule instance is based on an elaboration rule's resultant clause, and contains
 
 ## Major Functions
 ### elaborate()
+This is the function that initiated the elaboration process. It is responsible for looping through all of the precursors, splitting precursors with "=", handling required bindings, and printing debug outputs. It calls matchExpression() on each precursor to begin the actual matching process. It also keeps track of whether all the precursors for a given elaboration ruole have matched, and generating rule instances if so.
 
 ### matchExpression()
+This is the first step in actually matching things. It first handles some edge cases like the precursor being a constant. If the precursor's top level expression is a function, it identifies the correct variety and begins looping through relevant CCs. For each cluster CC, it calls ccMatchesExpression() to recursively check if the precusor tree matches. For more information about Clusters, CCs, and Varieties, read the wiki article on the Congruence Class Registry.
 
 ### ccMatchesExpression()
+This is the recursive function that actually walks down the tree of the precursor expression, checking the registry as it goes. It begins by looping through the stand for the expression's operator. For each cluster in the stand, it needs to check if the cluster's arguments match the exp's subexpressions. If a subexpression is a function, then this triggers a recursive call. If the subexpression is a variable or a constant, matchLeafNodes is called to handle this(). For more information about Stands, read the wiki article on the Congruence Class Registry.
 
 ### matchLeafNodes()
+This is the function that checks if constants and variables in the precursor match to a given cluster in the registry. It also handles checking against required bindings. For a constant, this is as simple as checking the cluster accessor in expLabels. A variable that is not listed in required bindings is an automatic match, because it can contain anything. A variable listed in required bindings can only match to the cluster it previously matched to.
+
+## Required Bindings
+
+
+Precursors: [(m <= n), (o <= m)]
+Resultant: (o <= n)
+
+Elaborator finds 4 matches for (m <= n)
+| Match | Required Bindings | Result |
+| ---------- | ------------ |  ------------ |
+| 1   |  | m = CC3, n = CC1|
+
+The elaborator now need to match (o <= m), and needs to do so with the bindings for each match of the first precursor. This requires three additional passes 
+
+| Match | Required Bindings | Result |
+| ---------- | ------------ |  ------------ |
+| 1_1   | m = CC3, n = CC1  | m = CC3, n = CC1, o = CC2 |
+
+At this point, a RuleInstances are generated and applied to the registry.
 
 ## Matching process diagram
 <img width="1700" alt="elaborator" src="https://github.com/user-attachments/assets/ea522fc1-1af4-424e-b37c-fc36f0a0d627" />
-
-## Required Bindings
 
 
