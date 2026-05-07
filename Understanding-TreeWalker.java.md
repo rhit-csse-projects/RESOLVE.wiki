@@ -2,7 +2,7 @@
 
 Here's a nice PDF presentation of how the TreeWalker works (which I might recommend reading before reading the text below)
 
-[TreeWalkerPDF-1.pdf](https://github.com/user-attachments/files/27499534/TreeWalkerPDF-1.pdf)
+[TreeWalker.pdf](https://github.com/user-attachments/files/27499580/TreeWalker.pdf)
 
 ## How TreeWalker Walks and Registers
 TreeWalker.visit() uses a recursive top-down approach. The psuedo code is:
