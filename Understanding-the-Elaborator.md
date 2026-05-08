@@ -31,7 +31,11 @@ This is the recursive function that actually walks down the tree of the precurso
 This is the function that checks if constants and variables in the precursor match to a given cluster in the registry. It also handles checking against required bindings. For a constant, this is as simple as checking the cluster accessor in expLabels. A variable that is not listed in required bindings is an automatic match, because it can contain anything. A variable listed in required bindings can only match to the cluster it previously matched to.
 
 ## Required Bindings
+In certain cases, the elaborator needs to match multiple related expression, such as when there are multiple precursors in an elaboration rule. In these cases, it's important to ensure that the variables in the related expressions match to the same things. Basically, if "x" matches to something in one expression, it needs to match to the same thing in all related expressions. To do this, the bindings from the first matching run are passed into the "requiredBindings" parameter on the next run. The matcher will not match unless the variables it finds match to the same cluster as the one listed in requiredBindings.
 
+### Example
+
+**Note:** This process is flawed. See issue #64 for more details.
 
 Precursors: [(m <= n), (o <= m)]
 Resultant: (o <= n)
@@ -41,13 +45,13 @@ Elaborator finds 4 matches for (m <= n)
 | ---------- | ------------ |  ------------ |
 | 1   |  | m = CC3, n = CC1|
 
-The elaborator now need to match (o <= m), and needs to do so with the bindings for each match of the first precursor. This requires three additional passes 
+The elaborator now need to match (o <= m), and needs to do so with the bindings for each match of the first precursor. This requires an additional pass
 
 | Match | Required Bindings | Result |
 | ---------- | ------------ |  ------------ |
 | 1_1   | m = CC3, n = CC1  | m = CC3, n = CC1, o = CC2 |
 
-At this point, a RuleInstances are generated and applied to the registry.
+At this point, a RuleInstance is generated and applied to the registry.
 
 ## Matching process diagram
 <img width="1700" alt="elaborator" src="https://github.com/user-attachments/assets/ea522fc1-1af4-424e-b37c-fc36f0a0d627" />
