@@ -5,6 +5,8 @@ Updated: 5/7/2026. Terminology will be the same (most likely) but code implement
 
 The central component of the Prover that stores sequent VCs and performs the manipulations necessary to establish their correctness.
 
+See also: [Understanding the Registry](https://github.com/rhit-csse-projects/RESOLVE/wiki/Understanding-the-Registry)
+
 **Code:** `edu.clemson.rsrg.nProver.registry.CongruenceClassRegistry`
 
 - Initialized with capacity parameters for classes, clusters, arguments, and labels  
@@ -202,7 +204,7 @@ A set of positive ground clauses representing the goals to be proven.
 - Sets bits 1 (succedent) and 2 (ultimate)  
 - Nested operators: registered normally  
 - Top-level `true` skipped  
-
+See also: [Understanding TreeWalker.java](https://github.com/rhit-csse-projects/RESOLVE/wiki/Understanding-TreeWalker.java)
 ---
 
 ## Attribute BitSet & Proof Detection
@@ -246,6 +248,9 @@ A sequent consisting only of ground terms with no logical operators (e.g., and, 
 ---
 
 # Elaboration and Matching
+
+See also: [Understanding the Elaborator](https://github.com/rhit-csse-projects/RESOLVE/wiki/Understanding-the-Elaborator)
+
 
 ## Elaboration Rule
 
@@ -343,6 +348,8 @@ A structural decomposition of a precursor tree (with variables replaced by empty
 # Cluster Argument Array
 
 Shared structure storing arguments efficiently.
+
+See also: [Understanding Cluster Arguments](https://github.com/rhit-csse-projects/RESOLVE/wiki/Understanding-Cluster-Arguments)
 
 **Code:** `edu.clemson.rsrg.nProver.registry.ClusterArgument`
 
