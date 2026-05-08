@@ -1,6 +1,6 @@
 
 # Glossary
-Updated: 2/17/2026. Terminology will be the same (most likely) but code implementation may change in the future
+Updated: 5/7/2026. Terminology will be the same (most likely) but code implementation may change in the future
 ## Congruence Class Registry
 
 The central component of the Prover that stores sequent VCs and performs the manipulations necessary to establish their correctness.
