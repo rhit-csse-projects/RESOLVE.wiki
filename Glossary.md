@@ -5,7 +5,7 @@ Updated: 2/17/2026. Terminology will be the same (most likely) but code implemen
 
 The central component of the Prover that stores sequent VCs and performs the manipulations necessary to establish their correctness.
 
-**Code:** `CongruenceClassRegistry.java`
+**Code:** `edu.clemson.rsrg.nProver.registry.CongruenceClassRegistry`
 
 - Initialized with capacity parameters for classes, clusters, arguments, and labels  
 - Contains five core arrays:  
@@ -20,7 +20,7 @@ The central component of the Prover that stores sequent VCs and performs the man
   new CongruenceClassRegistry(1000, 1000, 1000, 1000)
   ```  
 - Constructor arguments are the sizes of the various internal arrays
-- Interactive CLI for manual testing: `RegistryCI.java`
+- Interactive CLI for manual testing: `edu.clemson.rsrg.nProver.registryCI.RegistryCI`
 
 ---
 
@@ -28,7 +28,7 @@ The central component of the Prover that stores sequent VCs and performs the man
 
 A collection of terms or trees in the registry that are known to be mathematically equal.
 
-**Code:** `CongruenceClass.java`
+**Code:** `edu.clemson.rsrg.nProver.registry.CongruenceClass`
 
 **Fields:**
 
@@ -56,7 +56,7 @@ The finest level of refinement in the registry. A subclass that groups all trees
 - The same root node label  
 - The same argument classes  
 
-**Code:** `CongruenceCluster.java`
+**Code:** `edu.clemson.rsrg.nProver.registry.CongruenceCluster`
 
 **Fields:**
 
@@ -81,7 +81,7 @@ The finest level of refinement in the registry. A subclass that groups all trees
 A mid-level organization that groups all clusters within a specific congruence class that share the same root node label.
 
 
-**Code:** `Stand.java`
+**Code:** `edu.clemson.rsrg.nProver.registry.Stand`
 
 **Fields:**
 
@@ -110,7 +110,7 @@ A mid-level organization that groups all clusters within a specific congruence c
 
 The highest level of registry organization. It contains an ordered list of all congruence classes that have at least one tree with a specific root node label.
 
-**Code:** `VarietyList.java`
+**Code:** `edu.clemson.rsrg.nProver.registry.VarietyList`
 
 **Fields:**
 
@@ -181,7 +181,7 @@ A proof obligation consisting of:
 
 A set of positive ground clauses representing the assumptions in a sequent.
 
-**Code:** `RegisterAntecedent.java`
+**Code:** `edu.clemson.rsrg.nProver.utilities.treewakers.RegisterAntecedent`
 
 - Extends `AbstractRegisterSequent`  
 - `=` operator: calls `makeCongruent(lhs, rhs)`  
@@ -195,7 +195,7 @@ A set of positive ground clauses representing the assumptions in a sequent.
 
 A set of positive ground clauses representing the goals to be proven.
 
-**Code:** `RegisterSuccedent.java`
+**Code:** `edu.clemson.rsrg.nProver.utilities.treewakers.RegisterSuccedent`
 
 - Extends `AbstractRegisterSequent`  
 - Root `=` or `<=`: reflexive operator handling  
@@ -255,7 +255,7 @@ It consists of:
 - Precursor clauses (conditions)
 - Resultant clause (conclusion)
 
-**Code:** `ElaborationRule.java`
+**Code:** `edu.clemson.rsrg.nProver.utilities.theorems.ElaborationRule`
 
 Fields:
 
@@ -265,7 +265,7 @@ Fields:
 - `mySourceTheoremName`  
 - `mySourceModuleName`  
 
-Created in: `ElaborationRules.java`
+Created in: `edu.clemson.rsrg.nProver.utilities.theorems.ElaborationRules`
 
 ---
 
@@ -329,7 +329,7 @@ A structural decomposition of a precursor tree (with variables replaced by empty
 
 # Expression Labeling
 
-**Code:** `AbstractRegisterSequent.java`
+**Code:** `edu.clemson.rsrg.nProver.utilities.treewakers.AbstractRegisterSequent`
 
 - `myExpLabels` → `Map<String, Integer>`  
 - `myMappings` → inverse mapping  
@@ -344,7 +344,7 @@ A structural decomposition of a precursor tree (with variables replaced by empty
 
 Shared structure storing arguments efficiently.
 
-**Code:** `ClusterArgument.java`
+**Code:** `edu.clemson.rsrg.nProver.registry.ClusterArgument`
 
 Fields:
 
@@ -371,7 +371,7 @@ Updated by:
 
 Pre-loads relevant theorems for a VC.
 
-**Code:** `TheoremStore.java`
+**Code:** `edu.clemson.rsrg.nProver.utilities.theorems.TheoremStore`
 
 - Queries `ModuleScope` for `TheoremEntry`  
 - Indexed by operator strings  
