@@ -4,7 +4,7 @@ The recommended way to run is by running from Main.java using the -registryCI co
 
 You can also run from the main method in RegistryCI.java but you will not have access to theorems and running elaborations.
 
-### Commands: 
+### Commands (you can see this by running `?`): 
 ```
 == Antecedent Commands ==
 RV <symbol>      - Register Variable/Constant (antecedent leaf)
@@ -33,93 +33,3 @@ G                - Display all roots
 Q                - Quit
 ```
 
-Here is VC_04 of Obvious Flipping: 
-
-`(S'' = (<Next_Entry''> o S')), (1 <= |S''|), (S = (Reverse(Temp'') o S'')) |- (S = (Reverse((<Next_Entry''> o Temp'')) o S'))`
-
-```
-NU
-RV S''
-RV Next_Entry''
-RV S'
-RV 1
-RV Temp''
-RV S
-
-A 2
-A 3
-NU
-RF o
-
-A 1
-A 7
-U
-RE
-
-A 1
-NU
-RF ||
-
-A 4
-A 8
-U
-RF <=
-
-A 5
-NU
-RF Reverse
-
-A 10
-A 1
-NU
-RF o
-
-A 6
-A 11
-U
-RE
-
-A 2
-A 5
-NU
-RFS o
-
-A 12
-NU
-RFS Reverse
-
-A 13
-A 3
-NU
-RFS o
-
-A 6
-A 14
-U
-RES
-
-P
-```
-
-```
-=== Congruence Classes ===
-CC1 -> S''  | o CC3, CC2
-CC2 -> Next_Entry'' 
-CC3 -> S' 
-CC4 -> 1 
-CC5 -> Temp'' 
-CC6 -> S  | o CC1, CC10
-CC7 -> S''  | o CC3, CC2
-CC8 -> || CC1
-CC9 -> <= CC8, CC4
-CC10 -> Reverse CC5
-CC11 -> S  | o CC1, CC10
-CC12 -> o CC5, CC2
-CC13 -> Reverse CC12
-CC14 -> o CC3, CC13
-CC15 -> = CC14, CC6
-```
-
-Then, we run `M 11 14`
-
-We prove the VC
