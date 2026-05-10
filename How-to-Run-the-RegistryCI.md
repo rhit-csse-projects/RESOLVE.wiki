@@ -4,6 +4,10 @@ The recommended way to run is by running from Main.java using the -registryCI co
 
 You can also run from the main method in RegistryCI.java but you will not have access to theorems and running elaborations.
 
+### Use Cases
+
+It's handy to run the RegistryCI when you want to create your own custom VCs and test edge cases without needing to create a new .rb file. You skip over the whole vcgeneration pipeline (which we know can remove necessary VCs if not run with -addConstraints), and allows a cleaner VC with less junk in the CCR. You can ever run elaborations on your own VCs, so you can also test the matching process and debug using breakpoints accordingly.
+
 ### Commands (you can see this by running `?`): 
 ```
 == Antecedent Commands ==
