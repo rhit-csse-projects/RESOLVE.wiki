@@ -34,7 +34,7 @@ Suppose you wanted to determine if a + (b - c) exists in the registry.
 ## Fake Pointers
 All clusters and congruence classes in the registry are stored in a giant array. Indices in this array are used throughout the registry as a kind of simulated pointer. We are not entirely sure why it was implemented in this way. A stand is essentially a linked-list of clusters, where each cluster contains the array index of the next. A clusters arguments are the array indices of the relevant congruence classes in the CC array. Whenever you come across one of the array indices in the code, the easiest thing to do is pretend the array doesn't exist, and think of it like a pointer.
 
-## All CCR structures 
+## Advanced CCR structures 
 
 Here is an image of all of the CCR's structures. It should be noted that Plantations are now renamed to Stands in the codebase. Additionally, if you'd like to read more about Cluster Arguments, we have [another page](https://github.com/rhit-csse-projects/RESOLVE/wiki/Understanding-Cluster-Arguments) on cluster arguments specifically.
 
