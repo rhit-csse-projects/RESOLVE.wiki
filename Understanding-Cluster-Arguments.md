@@ -19,16 +19,4 @@ Cross-Branch Horizontal (nexIndexWithSameCCInSameLevel): This links all occurren
 
 `createClusterArgumentArray` may be one of the most important functions in Congruence Class Registry. This ensures that all newly registered clusters have proper properties as they relate to all other clusters and congruence classes. This function could use some refactoring with all of its duplicate code and its function length.
 
-According to the function, there are four main paths to take
-
-* Path 1: Variables and Constants -- 
-* Path 2: clusterArgumentArray[index].getNextClusterArg() == 0 (No child)
-                        && clusterArgumentArray[index].getCcNumber() != lastCCDesignator (No cc match)
-* Path 3: clusterArgumentArray[index].getNextClusterArg() == 0 (No child)
-                        && clusterArgumentArray[index].getCcNumber() == lastCCDesignator (cc match)
-* Path 4: clusterArgumentArray[index].getNextClusterArg() != 0 (has child)
-                        && clusterArgumentArray[index].getCcNumber() == lastCCDesignator (cc match)
-* Path 5: clusterArgumentArray[index].getNextClusterArg() != 0 (has child) 
-                        && clusterArgumentArray[index].getCcNumber() != lastCCDesignator (no cc match)
-
-(to be continued)
+This function may need to have some unit tests to ensure that all paths valid behavior. 
