@@ -183,7 +183,7 @@ A proof obligation consisting of:
 
 A set of positive ground clauses representing the assumptions in a sequent.
 
-**Code:** `edu.clemson.rsrg.nProver.utilities.treewakers.RegisterAntecedent`
+**Code:** `edu.clemson.rsrg.nProver.utilities.treewalkers.RegisterAntecedent`
 
 - Extends `AbstractRegisterSequent`  
 - `=` operator: calls `makeCongruent(lhs, rhs)`  
@@ -197,7 +197,7 @@ A set of positive ground clauses representing the assumptions in a sequent.
 
 A set of positive ground clauses representing the goals to be proven.
 
-**Code:** `edu.clemson.rsrg.nProver.utilities.treewakers.RegisterSuccedent`
+**Code:** `edu.clemson.rsrg.nProver.utilities.treewalkers.RegisterSuccedent`
 
 - Extends `AbstractRegisterSequent`  
 - Root `=` or `<=`: reflexive operator handling  
@@ -334,7 +334,7 @@ A structural decomposition of a precursor tree (with variables replaced by empty
 
 # Expression Labeling
 
-**Code:** `edu.clemson.rsrg.nProver.utilities.treewakers.AbstractRegisterSequent`
+**Code:** `edu.clemson.rsrg.nProver.utilities.treewalkers.AbstractRegisterSequent`
 
 - `myExpLabels` → `Map<String, Integer>`  
 - `myMappings` → inverse mapping  
