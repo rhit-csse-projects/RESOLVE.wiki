@@ -4,6 +4,8 @@ The elaboration rule generator is found in `src/java/edu/clemson/rsrg/nProver/ut
 # Why have elaboration rules?
 - We need to be able to do some boolean algebra on the contents of our theorems to account for all the different ways we can match them to the registry
 
+For a worked example, see [Constructing Elaboration Rules - The Details](https://github.com/rhit-csse-projects/RESOLVE/wiki/Understanding-the-Elaborator#constructing-elaboration-rules---the-details).
+
 # getMyElaborationRules
 - Used in GeneralPurposeProver & RegistryCI
 - Returns the list of elaboration rules that we generated.
